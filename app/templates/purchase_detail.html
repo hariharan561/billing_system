@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase Details</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        table { border-collapse: collapse; width: 80%; }
+        table, th, td { border: 1px solid black; }
+        th, td { padding: 8px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<h2>Purchase Details</h2>
+
+<p><b>Customer Email:</b> {{ purchase.customer_email }}</p>
+<p><b>Date:</b> {{ purchase.created_at }}</p>
+
+<table>
+    <tr>
+        <th>Product ID</th>
+        <th>Unit Price</th>
+        <th>Quantity</th>
+        <th>Tax %</th>
+        <th>Total</th>
+    </tr>
+
+    {% for item in purchase.items %}
+    <tr>
+        <td>{{ item.product_id }}</td>
+        <td>{{ item.unit_price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.tax_percentage }}</td>
+        <td>{{ item.total_price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/purchases?email={{ purchase.customer_email }}">Back</a>
+
+</body>
+</html>

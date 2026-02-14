@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Previous Purchases</title>
+</head>
+<body>
+
+<h2>Previous Purchases</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Purchase ID</th>
+        <th>Total</th>
+        <th>Date</th>
+        <th>Action</th><!DOCTYPE html>
+<html>
+<head>
+    <title>Previous Purchases</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        table { border-collapse: collapse; width: 70%; }
+        table, th, td { border: 1px solid black; }
+        th, td { padding: 8px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<h2>Previous Purchases</h2>
+
+<form method="get" action="/purchases">
+    <label>Customer Email:</label>
+    <input type="email" name="email" required>
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+{% if purchases %}
+<table>
+    <tr>
+        <th>Purchase ID</th>
+        <th>Date</th>
+        <th>Total Amount</th>
+        <th>Action</th>
+    </tr>
+
+    {% for purchase in purchases %}
+    <tr>
+        <td>{{ purchase.id }}</td>
+        <td>{{ purchase.created_at }}</td>
+        <td>{{ purchase.rounded_price }}</td>
+        <td>
+            <a href="/purchase/{{ purchase.id }}">View Details</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+<br>
+<a href="/">Back to Billing</a>
+
+</body>
+</html>
+
+    </tr>
+
+    {% for purchase in purchases %}
+    <tr>
+        <td>{{ purchase.id }}</td>
+        <td>{{ "%.2f"|format(purchase.net_total) }}</td>
+        <td>{{ purchase.created_at }}</td>
+        <td>
+            <a href="/purchase/{{ purchase.id }}">View Details</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/">Back</a>
+
+</body>
+</html>

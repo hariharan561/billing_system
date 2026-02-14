@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 900px;
+            margin: 30px auto;
+            border: 1px solid #000;
+            padding: 30px;
+            background-color: #fff;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        .summary {
+            margin-top: 30px;
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        .separator {
+            border-top: 1px solid black;
+            margin: 40px 0;
+        }
+
+        .balance-section {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Billing Page</h2>
+
+    <div>
+        <b>Customer Email</b> : {{ purchase.customer_email }}
+    </div>
+
+    <h3>Bill section</h3>
+
+    <table>
+        <tr>
+            <th>Product ID</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Purchase Price</th>
+            <th>Tax % for item</th>
+            <th>Total price of the item</th>
+        </tr>
+
+        {% if purchase.items %}
+            {% for item in purchase.items %}
+            <tr>
+                <td>{{ item.product_id }}</td>
+                <td>{{ "%.2f"|format(item.unit_price) }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ "%.2f"|format(item.unit_price * item.quantity) }}</td>
+                <td>{{ item.tax_percentage }}%</td>
+                <td>{{ "%.2f"|format(item.total_price) }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="6">No items purchased</td>
+            </tr>
+        {% endif %}
+    </table>
+
+    <div class="summary">
+        <p>Total price without tax: {{ "%.2f"|format(purchase.total_without_tax) }}</p>
+        <p>Total tax payable: {{ "%.2f"|format(purchase.total_tax) }}</p>
+        <p>Net price of the purchased item: {{ "%.2f"|format(purchase.net_price) }}</p>
+        <p>Rounded down value of the purchased items net price: {{ "%.2f"|format(purchase.rounded_price) }}</p>
+        <p class="bold">Balance payable to the customer: {{ "%.2f"|format(purchase.balance_amount) }}</p>
+    </div>
+
+    <div class="separator"></div>
+
+    <div class="balance-section">
+        <h3>Balance Denomination:</h3>
+
+        {% for note, count in balance_breakdown.items() %}
+            {% if count > 0 %}
+                <p>{{ note }} : {{ count }}</p>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

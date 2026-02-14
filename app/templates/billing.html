@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing Page</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 900px;
+            margin: 30px auto;
+            border: 1px solid black;
+            padding: 40px;
+            background-color: white;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .row {
+            margin-bottom: 20px;
+        }
+
+        .label {
+            display: inline-block;
+            width: 150px;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 6px;
+            width: 200px;
+            border: 1px solid #999;
+        }
+
+        .product-row {
+            margin-left: 150px;
+            margin-bottom: 10px;
+        }
+
+        .product-row input {
+            margin-right: 20px;
+        }
+
+        .add-btn {
+            margin-left: 350px;
+            margin-bottom: 20px;
+            padding: 6px 15px;
+            background-color: gray;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .separator {
+            border-top: 1px solid black;
+            margin: 30px 0;
+        }
+
+        .denomination-row {
+            margin-left: 150px;
+            margin-bottom: 10px;
+        }
+
+        .denomination-row span {
+            display: inline-block;
+            width: 40px;
+        }
+
+        .buttons {
+            text-align: right;
+            margin-top: 30px;
+        }
+
+        .cancel-btn {
+            padding: 8px 15px;
+            margin-right: 10px;
+        }
+
+        .generate-btn {
+            padding: 8px 15px;
+            color: green;
+            border: 1px solid green;
+            background-color: #eaffea;
+        }
+
+    </style>
+
+    <script>
+        function addNewRow() {
+
+            const container = document.getElementById("product-container");
+
+            const div = document.createElement("div");
+
+            div.className = "product-row";
+
+            div.innerHTML = `
+                <input type="text" name="product_id" placeholder="Product ID">
+                <input type="number" name="quantity" placeholder="Quantity">
+            `;
+
+            container.appendChild(div);
+        }
+    </script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Billing Page</h2>
+
+<form method="post" action="/generate-bill">
+
+<div class="row">
+    <span class="label">Customer Email</span>
+    <input type="email" name="customer_email" placeholder="Email ID" required>
+</div>
+
+
+<div class="row">
+    <span class="label">Bill section</span>
+</div>
+
+<button type="button" class="add-btn" onclick="addNewRow()">Add New</button>
+
+
+<div id="product-container">
+
+    <div class="product-row">
+        <input type="text" name="product_id" placeholder="Product ID">
+        <input type="number" name="quantity" placeholder="Quantity">
+    </div>
+
+   
+</div>
+
+
+<div class="separator"></div>
+
+
+<div class="row">
+    <span class="label">Denominations</span>
+</div>
+
+
+<div class="denomination-row">
+    <span>500</span>
+    <input type="number" name="d500" placeholder="Count">
+</div>
+
+<div class="denomination-row">
+    <span>50</span>
+    <input type="number" name="d50" placeholder="Count">
+</div>
+
+<div class="denomination-row">
+    <span>20</span>
+    <input type="number" name="d20" placeholder="Count">
+</div>
+
+<div class="denomination-row">
+    <span>10</span>
+    <input type="number" name="d10" placeholder="Count">
+</div>
+
+<div class="denomination-row">
+    <span>5</span>
+    <input type="number" name="d5" placeholder="Count">
+</div>
+
+<div class="denomination-row">
+    <span>2</span>
+    <input type="number" name="d2" placeholder="Count">
+</div>
+
+<div class="denomination-row">
+    <span>1</span>
+    <input type="number" name="d1" placeholder="Count">
+</div>
+
+
+<div class="row">
+    <span class="label">Cash paid by customer</span>
+    <input type="number" name="paid_amount" placeholder="Amount" required>
+</div>
+
+
+<div class="buttons">
+    <button type="reset" class="cancel-btn">Cancel</button>
+    <button type="submit" class="generate-btn">Generate Bill</button>
+</div>
+
+
+</form>
+
+</div>
+
+</body>
+</html>
